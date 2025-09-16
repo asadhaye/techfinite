@@ -1,0 +1,31 @@
+{
+  "name": "techfinite-mvp",
+  "version": "1.0.0",
+  "description": "Techfinite Technology Solutions MVP Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "techfinite",
+    "technology",
+    "ai-robots",
+    "digital-displays",
+    "security-systems",
+    "pos-systems",
+    "pakistan"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.128.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techfinite/mvp-website.git"
+  },
+  "homepage": "https://techfinite.pk"
+}
