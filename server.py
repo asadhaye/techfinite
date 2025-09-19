@@ -11,29 +11,59 @@ import sys
 from pathlib import Path
 
 class TechfiniteHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
-    """Custom request handler with CORS support and better error pages"""
+    """A custom HTTP request handler for the Techfinite MVP development server.
+
+    This handler extends the standard SimpleHTTPRequestHandler with Cross-Origin
+    Resource Sharing (CORS) support to allow for modern web development practices.
+    It also provides a custom logging format for clearer console output.
+    """
     
     def end_headers(self):
-        # Add CORS headers for local development
+        """Sends the headers for the response.
+
+        This method adds CORS headers to every response, which is essential for
+        local development when assets or APIs are served from the same machine
+        but on different ports.
+        """
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
         self.send_header('Access-Control-Allow-Headers', '*')
         super().end_headers()
     
     def do_GET(self):
-        # Handle root path
+        """Handles GET requests.
+
+        If the request is for the root path ('/'), it serves 'index.html'.
+        Otherwise, it falls back to the default behavior of serving static files.
+        """
         if self.path == '/':
             self.path = '/index.html'
         
-        # Serve static files
         super().do_GET()
     
     def log_message(self, format, *args):
-        # Custom logging format
+        """Logs a message to the console.
+
+        This method overrides the default logging format to provide a more
+        visually distinct and informative output, prefixed with '[Techfinite MVP]'.
+
+        Args:
+            format (str): The format string for the log message.
+            *args: The arguments to be formatted into the log message.
+        """
         print(f"\033[94m[Techfinite MVP]\033[0m {self.address_string()} - {format % args}")
 
 def run_server(port=8000):
-    """Run the development server"""
+    """Initializes and runs the Techfinite development server.
+
+    This function sets up a TCP server with the custom request handler and
+    serves the application indefinitely. It also includes error handling for
+    common issues like the port being already in use.
+
+    Args:
+        port (int, optional): The port on which to run the server.
+                              Defaults to 8000.
+    """
     
     # Change to the directory containing this script
     os.chdir(Path(__file__).parent)

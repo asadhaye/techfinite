@@ -1,13 +1,13 @@
 # Techfinite MVP - Technology Solutions Website
 
-## 🚀 Quick Start (2 Hour MVP)
+## 🚀 Quick Start
 
-This is a rapid MVP (Minimum Viable Product) for Techfinite's technology solutions website, built to demonstrate core concepts and functionality in just a couple of hours.
+This is a rapid MVP (Minimum Viable Product) for Techfinite's technology solutions website, built to demonstrate core concepts and functionality.
 
 ### Features Included:
 - ✅ **Responsive Design** - Works on all devices
 - ✅ **3D Product Demonstrations** - Interactive Three.js visualizations
-- ✅ **Product Categories** - AI Robots, Digital Displays, Security, POS
+- ✅ **Product Categories** - AI Robots, Digital Displays, Security, POS, and more
 - ✅ **Interactive Demo Section** - Live product previews
 - ✅ **Industry Solutions** - Healthcare, Retail, Education, Banking
 - ✅ **Contact Form** - Lead generation functionality
@@ -103,6 +103,14 @@ Open your browser and navigate to:
 - **SEO Ready**: Structured data and meta tags
 - **Accessibility**: Keyboard navigation and screen reader support
 
+## 📖 Code Documentation
+
+The codebase is thoroughly documented to facilitate understanding and future development.
+
+- **Python Server (`server.py`)**: The server script is documented with Google-style Python docstrings, explaining the purpose of the custom request handler and its methods.
+- **JavaScript (`js/enhanced-main.js`)**: The main JavaScript file is documented with JSDoc comments, detailing each function's purpose, parameters, and return values.
+- **CSS (`styles/main.css`)**: The stylesheet is commented to delineate its various sections, making it easier to navigate and maintain.
+
 ## 📄 File Structure
 
 ```
@@ -111,7 +119,7 @@ techfinite-mvp/
 ├── styles/
 │   └── main.css            # All styles and animations
 ├── js/
-│   └── main.js             # JavaScript functionality
+│   └── enhanced-main.js    # Main JavaScript functionality
 ├── server.py               # Development server
 ├── package.json            # Project configuration
 └── README.md               # This file
@@ -147,7 +155,7 @@ Edit CSS variables in `styles/main.css`:
 ```
 
 ### Content
-Update product information in `js/main.js`:
+Update product information in `js/enhanced-main.js`:
 ```javascript
 const productInfo = {
     'ai-robots': {
@@ -161,9 +169,9 @@ const productInfo = {
 
 The contact form is ready for backend integration. To connect to your email service:
 
-1. **Replace the simulation** in `handleQuoteSubmission()` function
-2. **Add your email endpoint** or service (EmailJS, Formspree, etc.)
-3. **Configure form validation** for your specific requirements
+1. **Replace the simulation** in the `handleQuoteSubmission()` function in `js/enhanced-main.js`.
+2. **Add your email endpoint** or service (EmailJS, Formspree, etc.).
+3. **Configure form validation** for your specific requirements.
 
 ## 🌍 SEO & Analytics Ready
 

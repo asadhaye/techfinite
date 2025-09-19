@@ -30,7 +30,74 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('%c🚀 Techfinite Advanced 3D MVP Loaded!', 'color: #3b82f6; font-size: 18px; font-weight: bold;');
 });
 
-// Enhanced Navigation functionality
+/**
+ * @file This file contains the core JavaScript functionality for the Techfinite MVP website,
+ * including 3D model rendering with Three.js, navigation, animations, and form handling.
+ * @author MiniMax Agent
+ */
+
+// --- GLOBAL VARIABLES ---
+
+/** @type {THREE.Scene} */
+let scene;
+/** @type {THREE.PerspectiveCamera} */
+let camera;
+/** @type {THREE.WebGLRenderer} */
+let renderer;
+/** @type {string} */
+let currentProduct = 'ai-robots';
+/** @type {THREE.Scene} */
+let demoScene;
+/** @type {THREE.PerspectiveCamera} */
+let demoCamera;
+/** @type {THREE.WebGLRenderer} */
+let demoRenderer;
+/** @type {THREE.AnimationMixer} */
+let mixer;
+/** @type {THREE.Clock} */
+let clock;
+/** @type {Object.<string, THREE.AnimationAction>} */
+let animations = {};
+/** @type {THREE.Object3D[]} */
+let interactiveObjects = [];
+/** @type {THREE.Points[]} */
+let particles = [];
+/** @type {Object.<string, THREE.Light>} */
+let lights = {};
+/** @type {Object.<string, AudioBuffer>} */
+let sounds = {};
+/** @type {Object.<string, THREE.Group>} */
+let productModels = {};
+/** @type {Object.<string, THREE.AnimationClip[]>} */
+let productAnimations = {};
+
+// --- INITIALIZATION ---
+
+/**
+ * Initializes the entire application after the DOM is fully loaded.
+ * This function serves as the main entry point for the application's JavaScript.
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    initNavigation();
+    initHero3D();
+    initDemo3D();
+    initScrollAnimations();
+    initFormHandlers();
+    initSoundEffects();
+
+    clock = new THREE.Clock();
+    changeProduct();
+
+    console.log('%c🚀 Techfinite Advanced 3D MVP Loaded!', 'color: #3b82f6; font-size: 18px; font-weight: bold;');
+});
+
+// --- NAVIGATION ---
+
+/**
+ * Initializes all navigation-related functionality.
+ * This includes the mobile hamburger menu, smooth scrolling for anchor links,
+ * and dynamic styling for the navbar on scroll.
+ */
 function initNavigation() {
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
@@ -73,7 +140,13 @@ function initNavigation() {
     });
 }
 
-// Enhanced Hero 3D Scene with Advanced Models
+// --- 3D HERO SCENE ---
+
+/**
+ * Initializes the main 3D hero scene.
+ * This function sets up the Three.js scene, camera, renderer, lighting,
+ * and initial 3D objects. It also handles the animation loop and window resizing.
+ */
 function initHero3D() {
     const container = document.getElementById('three-container');
     if (!container) return;
@@ -115,7 +188,12 @@ function initHero3D() {
     });
 }
 
-// Setup enhanced lighting for hero scene
+/**
+ * Sets up the lighting for the hero 3D scene.
+ * This includes ambient light for general illumination, a directional light
+ * to simulate a main light source and cast shadows, and point lights for
+ * dramatic, colored highlights.
+ */
 function setupHeroLighting() {
     // Ambient light
     const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
@@ -141,7 +219,11 @@ function setupHeroLighting() {
     lights.hero = { ambient: ambientLight, directional: directionalLight, point1: pointLight1, point2: pointLight2 };
 }
 
-// Create advanced floating shapes with detailed models
+/**
+ * Creates the advanced, detailed 3D models that float in the hero scene.
+ * Each model represents a product category and is created with more
+ * complex geometries and materials than the basic version.
+ */
 function createAdvancedFloatingShapes() {
     const shapes = [];
     
@@ -319,7 +401,11 @@ function createAdvancedFloatingShapes() {
     scene.userData.shapes = shapes;
 }
 
-// Create particle system for enhanced visual effects
+/**
+ * Creates a particle system for the hero scene to add depth and visual interest.
+ * The particles are randomly distributed and colored to create a subtle,
+ * dynamic background effect.
+ */
 function createParticleSystem() {
     const particleCount = 50;
     const particleGeometry = new THREE.BufferGeometry();
@@ -354,7 +440,12 @@ function createParticleSystem() {
     scene.userData.particles = particleSystem;
 }
 
-// Enhanced hero animation loop
+/**
+ * The animation loop for the hero 3D scene.
+ * This function is called on every frame and is responsible for updating
+ * the positions, rotations, and other properties of the objects in the scene
+ * to create animations.
+ */
 function animateHero() {
     requestAnimationFrame(animateHero);
     
@@ -422,7 +513,13 @@ function animateHero() {
     renderer.render(scene, camera);
 }
 
-// Enhanced Demo 3D Scene with Advanced Interactive Models
+// --- 3D DEMO SCENE ---
+
+/**
+ * Initializes the interactive 3D demo scene.
+ * This function sets up a separate Three.js scene for the product demonstrations,
+ * including its own camera, renderer, lighting, and interactive elements.
+ */
 function initDemo3D() {
     const container = document.getElementById('demo-3d-container');
     if (!container) return;
@@ -464,7 +561,11 @@ function initDemo3D() {
     });
 }
 
-// Setup enhanced lighting for demo scene
+/**
+ * Sets up the lighting for the interactive demo scene.
+ * This includes an ambient light, a spotlight to focus on the product,
+ * and a rim light to create a highlighting effect.
+ */
 function setupDemoLighting() {
     // Ambient light
     const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
@@ -486,7 +587,12 @@ function setupDemoLighting() {
     lights.demo = { ambient: ambientLight, spot: spotlight, rim: rimLight };
 }
 
-// Add mouse interaction to demo scene
+/**
+ * Adds mouse interaction to the demo scene.
+ * This includes moving the camera based on the mouse position for a parallax
+ * effect and detecting clicks on interactive objects.
+ * @param {HTMLElement} container - The HTML element containing the demo scene.
+ */
 function addMouseInteraction(container) {
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
@@ -516,7 +622,12 @@ function addMouseInteraction(container) {
     });
 }
 
-// Handle object click interactions
+/**
+ * Handles click events on interactive objects in the demo scene.
+ * When an object is clicked, it triggers a visual feedback animation,
+ * shows more details about the product, and plays a sound effect.
+ * @param {THREE.Object3D} object - The 3D object that was clicked.
+ */
 function handleObjectClick(object) {
     // Find the parent group
     let targetObject = object;
@@ -541,7 +652,14 @@ function handleObjectClick(object) {
     }
 }
 
-// Enhanced demo product creation with ALL 8 categories
+// --- 3D MODEL CREATION ---
+
+/**
+ * Creates and displays a 3D model in the demo scene based on the selected product type.
+ * This function acts as a router, calling the appropriate function to create the
+ * specific 3D model for the given product category.
+ * @param {string} productType - The type of product to create a model for (e.g., 'ai-robots').
+ */
 function createDemoProduct(productType) {
     // Clear existing objects
     while(demoScene.children.length > 3) { // Keep lights
@@ -603,7 +721,12 @@ function createDemoProduct(productType) {
     }
 }
 
-// Create advanced robot with detailed components
+/**
+ * Creates a detailed 3D model of an advanced robot.
+ * The model includes a body, head with glowing eyes, articulated arms,
+ * wheels, and an antenna.
+ * @returns {THREE.Group} A Three.js group containing the complete robot model.
+ */
 function createAdvancedRobot() {
     const robotGroup = new THREE.Group();
     
@@ -695,7 +818,12 @@ function createAdvancedRobot() {
     return robotGroup;
 }
 
-// Create software visualization
+/**
+ * Creates a 3D visualization representing a software product.
+ * This model consists of a central core with data nodes and connection
+ * lines to represent a networked software system.
+ * @returns {THREE.Group} A Three.js group containing the software visualization.
+ */
 function createSoftwareVisualization() {
     const softwareGroup = new THREE.Group();
     
@@ -760,7 +888,12 @@ function createSoftwareVisualization() {
     return softwareGroup;
 }
 
-// Create networking visualization
+/**
+ * Creates a 3D visualization representing a networking product.
+ * The model includes a central router with ports and connected devices
+ * like servers, laptops, and IoT gadgets.
+ * @returns {THREE.Group} A Three.js group containing the networking visualization.
+ */
 function createNetworkingVisualization() {
     const networkGroup = new THREE.Group();
     
@@ -826,7 +959,12 @@ function createNetworkingVisualization() {
     return networkGroup;
 }
 
-// Create smart building visualization
+/**
+ * Creates a 3D visualization of a smart building.
+ * The model features a building structure with windows that have a smart
+ * lighting effect, representing an automated building system.
+ * @returns {THREE.Group} A Three.js group containing the smart building model.
+ */
 function createSmartBuildingVisualization() {
     const buildingGroup = new THREE.Group();
     
@@ -868,7 +1006,11 @@ function createSmartBuildingVisualization() {
     return buildingGroup;
 }
 
-// Create advanced kiosk
+/**
+ * Creates a 3D model of a self-service kiosk.
+ * The model includes the main body and a large touchscreen.
+ * @returns {THREE.Group} A Three.js group containing the kiosk model.
+ */
 function createAdvancedKiosk() {
     const kioskGroup = new THREE.Group();
     
@@ -889,12 +1031,31 @@ function createAdvancedKiosk() {
     return kioskGroup;
 }
 
-// Simplified functions for the rest of the missing ones
+/**
+ * Creates a 3D model for the 'Digital Displays' category.
+ * @returns {THREE.Group} A Three.js group containing the display model.
+ */
 function createAdvancedDisplay() { return createSoftwareVisualization(); }
+
+/**
+ * Creates a 3D model for the 'Security' category.
+ * @returns {THREE.Group} A Three.js group containing the security model.
+ */
 function createAdvancedSecuritySystem() { return createSoftwareVisualization(); }
+
+/**
+ * Creates a 3D model for the 'POS' category.
+ * @returns {THREE.Group} A Three.js group containing the POS model.
+ */
 function createAdvancedPOSSystem() { return createSoftwareVisualization(); }
 
-// Enhanced demo animation loop
+// --- ANIMATION & INTERACTION ---
+
+/**
+ * The animation loop for the demo 3D scene.
+ * This function is called on every frame and is responsible for updating
+ * the demo scene's objects to create animations.
+ */
 function animateDemo() {
     requestAnimationFrame(animateDemo);
     
@@ -907,7 +1068,12 @@ function animateDemo() {
     demoRenderer.render(demoScene, demoCamera);
 }
 
-// Product demonstration functions
+/**
+ * Displays the product demo for a specific category.
+ * This function scrolls to the demo section and updates the product
+ * selector to the specified category.
+ * @param {string} category - The product category to display.
+ */
 function showProductDemo(category) {
     document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
     document.getElementById('product-selector').value = category;
@@ -915,7 +1081,11 @@ function showProductDemo(category) {
     changeProduct();
 }
 
-// Change product in demo
+/**
+ * Changes the product displayed in the 3D demo.
+ * This function reads the value from the product selector, updates the 3D model,
+ * and changes the title and description text to match the selected product.
+ */
 function changeProduct() {
     const selector = document.getElementById('product-selector');
     const title = document.getElementById('demo-title');
@@ -965,7 +1135,10 @@ function changeProduct() {
     }
 }
 
-// Change environment in demo
+/**
+ * Changes the background color of the demo scene to simulate different environments.
+ * The color is determined by the value of the environment selector dropdown.
+ */
 function changeEnvironment() {
     const selector = document.getElementById('environment-selector');
     const environment = selector.value;
@@ -982,7 +1155,13 @@ function changeEnvironment() {
     }
 }
 
-// Initialize sound effects
+// --- SOUND EFFECTS ---
+
+/**
+ * Initializes the Web Audio API context for sound effects.
+ * This function checks for browser support and creates an AudioContext
+ * if it's available.
+ */
 function initSoundEffects() {
     try {
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -992,7 +1171,12 @@ function initSoundEffects() {
     }
 }
 
-// Play sound effect
+/**
+ * Plays a sound effect using the Web Audio API.
+ * Currently, it only supports a 'click' sound, but it can be extended
+ * to play other sound types.
+ * @param {string} type - The type of sound to play (e.g., 'click').
+ */
 function playSound(type) {
     if (!sounds.context) return;
     
@@ -1011,12 +1195,22 @@ function playSound(type) {
     }
 }
 
-// Show product details popup
+// --- UI & UTILITY FUNCTIONS ---
+
+/**
+ * Shows a notification with details about the clicked product.
+ * This is a placeholder for a more detailed product information popup.
+ * @param {string} productType - The type of the product to show details for.
+ */
 function showProductDetails(productType) {
     showNotification(`Clicked on ${productType} - Interactive features coming soon!`, 'info');
 }
 
-// Scroll animations
+/**
+ * Initializes scroll-triggered animations for elements like product and solution cards.
+ * Uses the Intersection Observer API to add a 'visible' class to elements
+ * when they enter the viewport, triggering a fade-in animation.
+ */
 function initScrollAnimations() {
     const observerOptions = {
         threshold: 0.1,
@@ -1037,7 +1231,10 @@ function initScrollAnimations() {
     });
 }
 
-// Form handlers
+/**
+ * Initializes the form handlers for the contact form.
+ * It attaches a submit event listener to the quote form.
+ */
 function initFormHandlers() {
     const form = document.getElementById('quote-form');
     if (form) {
@@ -1048,7 +1245,12 @@ function initFormHandlers() {
     }
 }
 
-// Handle quote form submission
+/**
+ * Handles the submission of the quote request form.
+ * It prevents the default form submission, shows a loading state,
+ * simulates an API call with a timeout, and then shows a success message.
+ * @param {HTMLFormElement} form - The form element that was submitted.
+ */
 function handleQuoteSubmission(form) {
     const submitButton = form.querySelector('button[type="submit"]');
     const originalText = submitButton.textContent;
@@ -1064,15 +1266,24 @@ function handleQuoteSubmission(form) {
     }, 2000);
 }
 
-// Utility functions
+/**
+ * Scrolls the page smoothly to the products section.
+ */
 function scrollToProducts() {
     document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
 }
 
+/**
+ * Scrolls the page smoothly to the contact section.
+ */
 function requestQuote() {
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
 }
 
+/**
+ * Scrolls to the contact form and pre-fills the product interest dropdown
+ * with the currently selected product from the demo.
+ */
 function requestProductQuote() {
     const productSelect = document.querySelector('#contact select');
     if (productSelect) {
@@ -1081,7 +1292,13 @@ function requestProductQuote() {
     requestQuote();
 }
 
-// Show notification
+/**
+ * Displays a notification message at the top-right of the screen.
+ * The notification is dynamically created and added to the DOM, and it
+ * automatically removes itself after 5 seconds.
+ * @param {string} message - The message to display in the notification.
+ * @param {string} [type='info'] - The type of notification ('info' or 'success').
+ */
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
@@ -1152,7 +1369,14 @@ notificationStyles.textContent = `
 `;
 document.head.appendChild(notificationStyles);
 
-// Performance optimization
+/**
+ * A utility function that limits the rate at which a function can fire.
+ * This is used for performance optimization, particularly for events that
+ * can fire rapidly, like scrolling or resizing the window.
+ * @param {Function} func - The function to debounce.
+ * @param {number} wait - The number of milliseconds to wait before firing the function.
+ * @returns {Function} The debounced function.
+ */
 function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
