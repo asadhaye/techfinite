@@ -1,3 +1,5 @@
+
+
 # Techfinite MVP - Technology Solutions Website
 
 ## 🚀 Quick Start (2 Hour MVP)
@@ -26,8 +28,11 @@ This is a rapid MVP (Minimum Viable Product) for Techfinite's technology solutio
 
 ### Method 1: Python Server (Recommended)
 ```bash
-# Using the custom server script
+# Using the custom server script (default port: 8000)
 python3 server.py
+
+# Specify a custom port if 8000 is busy (e.g., 8080)
+python3 server.py 8080
 
 # Or using npm scripts
 npm start
